@@ -1,0 +1,14 @@
+# Your private data and secrets - never commit these
+node_modules/
+.env
+credentials.json
+token.json
+*.db
+*.db-journal
+*.db-wal
+
+# Build output
+dist/
+
+# Mac noise
+.DS_Store

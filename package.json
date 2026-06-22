@@ -1,0 +1,43 @@
+{
+  "name": "lattice-local",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Lattice: your private work brain. Pull Gmail+Calendar, capture knowledge, ask in a desktop app.",
+  "main": "electron/main.js",
+  "scripts": {
+    "pull": "node src/pull.js",
+    "capture": "node src/capture.js --limit=100",
+    "capture:all": "node src/capture.js --all",
+    "brain": "node src/show.js",
+    "ask": "node src/server.js",
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.40.0",
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.7",
+    "googleapis": "^144.0.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.lattice.app",
+    "productName": "Lattice",
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**"
+    ],
+    "mac": {
+      "target": [
+        "dir"
+      ],
+      "category": "public.app-category.productivity",
+      "identity": null
+    }
+  },
+  "author": "Sanjit Kangovi",
+  "license": "MIT"
+}
